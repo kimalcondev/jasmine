@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 348 88% 23%;
+    --foreground: 0 0% 100%;
+
+    --card: 348 88% 20%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 348 88% 20%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 152 88% 34%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 348 88% 30%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 348 60% 35%;
+    --muted-foreground: 0 0% 85%;
+
+    --accent: 152 88% 34%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 348 50% 35%;
+    --input: 348 50% 35%;
+    --ring: 150 52% 49%;
+
+    --radius: 0.75rem;
+
+    /* Custom design tokens */
+    --burgundy: 348 88% 23%;
+    --burgundy-light: 348 70% 35%;
+    --burgundy-dark: 348 90% 15%;
+    --green: 152 88% 34%;
+    --green-light: 152 88% 45%;
+    --green-dark: 152 88% 25%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(348 88% 23%) 0%, hsl(348 90% 15%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(152 88% 34%) 0%, hsl(152 88% 25%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(348 88% 23%) 0%, hsl(348 90% 18%) 50%, hsl(348 88% 23%) 100%);
+    
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(152 88% 34% / 0.3);
+    --shadow-card: 0 25px 50px -12px hsl(0 0% 0% / 0.4);
+    --shadow-button: 0 10px 30px -5px hsl(152 88% 34% / 0.5);
+
+    --sidebar-background: 348 88% 23%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 152 88% 34%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 348 70% 35%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 348 50% 35%;
+    --sidebar-ring: 152 88% 34%;
+  }
+
+  .dark {
+    --background: 348 88% 23%;
+    --foreground: 0 0% 100%;
+    --card: 348 88% 20%;
+    --card-foreground: 0 0% 100%;
+    --popover: 348 88% 20%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 152 88% 34%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 348 88% 30%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 348 60% 35%;
+    --muted-foreground: 0 0% 85%;
+    --accent: 152 88% 34%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 348 50% 35%;
+    --input: 348 50% 35%;
+    --ring: 152 88% 34%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--green-light)) 100%);
+  }
+
+  .btn-glow {
+    box-shadow: var(--shadow-button);
+    transition: all 0.3s ease;
+  }
+
+  .btn-glow:hover {
+    box-shadow: 0 15px 40px -5px hsl(150 52% 49% / 0.6);
+    transform: translateY(-2px);
+  }
+
+  .card-glass {
+    background: hsl(var(--burgundy-light) / 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  .skyline-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120'%3E%3Cpath fill='%2335A55E' d='M0,120 L0,80 L40,80 L40,60 L60,60 L60,80 L100,80 L100,40 L120,40 L120,60 L140,60 L140,80 L180,80 L180,50 L200,50 L200,30 L220,30 L220,50 L240,50 L240,80 L280,80 L280,70 L300,70 L300,40 L320,40 L320,20 L340,20 L340,40 L360,40 L360,70 L400,70 L400,80 L440,80 L440,55 L460,55 L460,35 L480,35 L480,55 L500,55 L500,80 L540,80 L540,60 L560,60 L560,45 L580,45 L580,60 L600,60 L600,80 L640,80 L640,50 L660,50 L660,30 L680,30 L680,50 L700,50 L700,80 L740,80 L740,65 L760,65 L760,45 L780,45 L780,65 L800,65 L800,80 L840,80 L840,55 L860,55 L860,35 L880,35 L880,55 L900,55 L900,80 L940,80 L940,70 L960,70 L960,50 L980,50 L980,70 L1000,70 L1000,80 L1040,80 L1040,60 L1060,60 L1060,40 L1080,40 L1080,60 L1100,60 L1100,80 L1140,80 L1140,50 L1160,50 L1160,30 L1180,30 L1180,50 L1200,50 L1200,120 Z'/%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: bottom;
+    background-repeat: no-repeat;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 3s ease-in-out infinite;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 1s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.6s ease-out forwards;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
